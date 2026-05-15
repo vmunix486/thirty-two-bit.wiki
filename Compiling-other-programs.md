@@ -9,7 +9,3 @@ CC=$CC CFLAGS=$CFLAGS LDFLAGS=$LDFLAGS AR=$AR RANLIB=$RANLIB STRIP=$STRIP SYSROO
 ```
 
 After that, it will download, configure, compile, and install bash for you. It might fail during install, but the binaries are there and that's enough because it's statically linked.
-
-## Neofetch
-
-Easy. Just go into extapps and run `make neofetch`. Something to note though is that you _will_ need bash to run it.
