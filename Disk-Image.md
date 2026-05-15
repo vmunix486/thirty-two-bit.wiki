@@ -33,9 +33,11 @@ sudo cp -arv root/* mnt/
 
 Next is the tricky part: Installing `extlinux`.
 ```
-sudo extlinux --install mnt/boot/extlinux/
-# mbr.bin can sometimes be found in /usr/lib or /usr/share, but for me it's /usr/share
-sudo dd if=/usr/share/syslinux/mbr.bin of=/dev/loopX conv=notrunc
+cd extapps/
+tar xvf ../tars/syslinux.tar.xz
+cd ..
+sudo extapps/sbin/extlinux --install mnt/boot/extlinux/
+sudo dd if=extapps/syslinux/usr/share/syslinux/mbr.bin of=/dev/loopX conv=notrunc
 ```
 
 After that, just umount everything.
