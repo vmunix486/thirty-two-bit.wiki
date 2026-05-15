@@ -2,7 +2,7 @@ This is a tutorial on how to make the `root/` directory into a bootable `.img` f
 
 First off, you want to make the disk image. An easy way to do this is with `dd`.
 ```
-dd if=/dev/zero of=root.img bs=1M count=10
+dd if=/dev/zero of=root.img bs=1M count=100
 ```
 
 After that, you need to partition it. You can use `cfdisk` or `fdisk`, but I'll be using `parted`.
@@ -12,4 +12,38 @@ sudo parted root.img --script \
     mkpart primary ext4 1MiB 100% \
     set 1 boot on
 ```
+Once you are done creating the partition table, you need to mount `root.img` with `losetup`.
+```
+sudo losetup -Pf root.img
+# Find the losetup-ed root.img
+sudo losetup -a
+```
 
+After you find which `/dev/loopX` device corresponds to `root.img`, format it with `ext4`.
+```
+# Replace the X with the loop number
+sudo mkfs.ext4 /dev/loopXp1
+```
+
+After that, you're pretty much home free for now, until the end maybe.
+```
+sudo mount --mkdir /dev/loopXp1 ./mnt
+sudo cp -arv root/* mnt/
+```
+
+Next is the tricky part: Installing FIXME
+```
+FIXME
+```
+
+After that, just umount everything.
+```
+sync
+sudo umount mnt
+sudo losetup -d /dev/loopX
+```
+
+And then you're done! You can now test it in your favorite x86 emulator, like QEMU, here:
+```
+qemu-system-i386 -hda root.img -cpu 486 -m 16
+```
