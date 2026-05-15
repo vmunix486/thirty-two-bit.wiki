@@ -36,7 +36,7 @@ Next is the tricky part: Installing `extlinux`.
 cd extapps/
 tar xvf ../tars/syslinux.tar.xz
 cd ..
-sudo extapps/sbin/extlinux --install mnt/boot/extlinux/
+sudo extapps/syslinux/sbin/extlinux --install mnt/boot/extlinux/
 sudo dd if=extapps/syslinux/usr/share/syslinux/mbr.bin of=/dev/loopX conv=notrunc
 ```
 
