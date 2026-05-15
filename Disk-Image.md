@@ -31,9 +31,11 @@ sudo mount --mkdir /dev/loopXp1 ./mnt
 sudo cp -arv root/* mnt/
 ```
 
-Next is the tricky part: Installing FIXME
+Next is the tricky part: Installing `extlinux`.
 ```
-FIXME
+sudo extlinux --install mnt/boot/extlinux/
+# mbr.bin can sometimes be found in /usr/lib or /usr/share, but for me it's /usr/share
+sudo dd if=/usr/share/syslinux/mbr.bin of=/dev/loopX conv=notrunc
 ```
 
 After that, just umount everything.
