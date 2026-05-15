@@ -9,7 +9,7 @@ After that, you need to partition it. You can use `cfdisk` or `fdisk`, but I'll 
 ```
 sudo parted root.img --script \
     mklabel msdos \
-    mkpart primary ext4 1MiB 100% \
+    mkpart primary ext2 1MiB 100% \
     set 1 boot on
 ```
 Once you are done creating the partition table, you need to mount `root.img` with `losetup`.
@@ -22,7 +22,7 @@ sudo losetup -a
 After you find which `/dev/loopX` device corresponds to `root.img`, format it with `ext4`.
 ```
 # Replace the X with the loop number
-sudo mkfs.ext4 /dev/loopXp1
+sudo mkfs.ext2 /dev/loopXp1
 ```
 
 After that, you're pretty much home free for now, until the end maybe.
