@@ -1,7 +1,7 @@
 # Top
 You may need other things than just busybox, and I get you. So here's how you can install other programs to Thirty Two Bit.
 
-# Bash
+## Bash
 
 First of all, you need to compile the base system by just running `make` in the `src/` directory. After that, you need to run `. env.sh` to set the environment variables. After that, go into `extapps/` and run this command:
 ```
