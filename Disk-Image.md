@@ -53,3 +53,29 @@ qemu-system-i386 -hda root.img -cpu 486 -m 16
 ```
 
 Update: This might not work depending on the emulator you use and said BIOS in said emulator. QEMU always boots it, but most 86Box 386 machines I've tried don't work. Something I had to do to get it to boot is get the [All in One Boot Floppy](https://archive.org/details/allinonebootfloppy) and boot off of the partition and not the MBR. Just something to beware. If you know why this is, please make an Issue referencing this.
+
+All together, with `loop0`, it looks like this:
+```
+dd if=/dev/zero of=root.img bs=1M count=100
+
+sudo parted root.img --script \
+    mklabel msdos \
+    mkpart primary ext2 1MiB 100% \
+    set 1 boot on
+
+sudo losetup -Pf root.img
+# Find the losetup-ed root.img
+sudo losetup -a
+
+# Replace the X with the loop number
+sudo mkfs.ext2 /dev/loop0p1
+
+sudo mount --mkdir /dev/loop0p1 ./mnt
+sudo cp -arv root/* mnt/
+
+cd extapps/
+tar xvf ../tars/syslinux.tar.xz
+cd ..
+sudo extapps/syslinux/sbin/extlinux --install mnt/boot/extlinux/
+sudo dd if=extapps/syslinux/usr/share/syslinux/mbr.bin of=/dev/loopX conv=notrunc
+```
