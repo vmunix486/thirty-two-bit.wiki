@@ -37,3 +37,13 @@ Just run
 make 8086tiny
 ```
 and it will compile and install. After it's done installing, the files will be in `usr/8086tiny/`.
+
+## Bad Apple
+
+Yes, really. You can play Bad Apple on this. Just do
+```
+make badapple
+```
+and it will install it.
+
+NOTE: Installing this adds 4 megabytes to the hard drive.
