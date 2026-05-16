@@ -30,7 +30,7 @@ After that, the binaries will be in the same place as coolmath, in `usr/games/bi
 
 8086tiny is a very small IBM PC-XT emulator, written in C99. Due to being small and simple, it is very portable, even more so due to the fact that it does not actually need graphics at all, and can run on a terminal perfectly fine, if you only want text-based graphics that is.
 
-NOTE TO EMULATIONISTS: 8086tiny DOES NOT HAVE A KEYBIND TO EXIT IT, AND DOS HAS NO WAY OF SENDING A SHUTDOWN SIGNAL. ONLY RUN THIS IF YOU CAN SWITCH TO A SECOND VIRTUAL TERMINAL AND `pkill` IT. YOU HAVE BEEN WARNED!
+NOTE: To quit 8086tiny, just run `quitemu.com` found in the root of the default FreeDOS diskette.
 
 Just run
 ```
