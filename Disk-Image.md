@@ -77,5 +77,9 @@ cd extapps/
 tar xvf ../tars/syslinux.tar.xz
 cd ..
 sudo extapps/syslinux/sbin/extlinux --install mnt/boot/extlinux/
-sudo dd if=extapps/syslinux/usr/share/syslinux/mbr.bin of=/dev/loopX conv=notrunc
+sudo dd if=extapps/syslinux/usr/share/syslinux/mbr.bin of=/dev/loop0 conv=notrunc
+
+sync
+sudo umount mnt
+sudo losetup -d /dev/loop0
 ```
