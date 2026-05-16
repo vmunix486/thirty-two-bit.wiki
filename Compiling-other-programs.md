@@ -47,3 +47,6 @@ make badapple
 and it will install it.
 
 NOTE: Installing this adds 4 megabytes to the hard drive.
+
+**!!!   EPILEPSY WARNING  !!!**<br>
+**!!! USE AT YOUR OWN RISK!!!**
