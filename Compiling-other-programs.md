@@ -50,3 +50,24 @@ NOTE: Installing this adds 4 megabytes to the hard drive.
 
 **!!!   EPILEPSY WARNING  !!!**<br>
 **!!! USE AT YOUR OWN RISK!!!**
+
+## ncurses
+
+Pretty simple. Just
+```
+make ncurses
+```
+Something to note is that compiling it will take a while, so it is encouraged to use a `-jN` flag. Oh yeah, did you know that you can use J flags on these? Well, now you know.
+
+## Links
+
+So this is the first package that actually has a dependency, ncurses, which you can find tutorial on about above. Yes, I do know that there is a graphical version of links with pictures and cursor and all the meat and beans, but I will add all those dependencies later on, by naming this version of Links `minlinks`, and the one with all the stuff `fullinks`.
+
+After you've compiled ncurses, just run
+```
+make links
+```
+
+## all
+
+The `all` target in the `Makefile` just does all these in order, and if needed, does them in order of dependencies. This is really just for me so I can publish release disk images faster.
